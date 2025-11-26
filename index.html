@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planilla técnica – Levantamiento Olímpico de Pesas</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    /* ---------- TEMAS CLARO / OSCURO ---------- */
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body.light {
+      --bg-body: #f5f5f5;
+      --bg-app: #ffffff;
+      --card-bg: #f1f8e9;
+      --card-border: #c5e1a5;
+      --phase-bg: #fafafa;
+      --text-color: #222;
+
+      --chip-bg: #e3f2fd;
+      --chip-secondary-bg: #f1f8e9;
+      --chip-highlight-bg: #ffe082;
+
+      --results-bg: #f3e5f5;
+      --results-border: #ce93d8;
+
+      --border-color: #dddddd;
+      --button-primary-bg: #1976d2;
+      --button-primary-text: #ffffff;
+      --button-secondary-bg: #eeeeee;
+      --button-secondary-text: #333333;
+      --tab-lift-bg: #f5f5f5;
+      --tab-lift-active-bg: #388e3c;
+      --tab-lift-active-text: #ffffff;
+      --tab-attempt-bg: #fafafa;
+      --tab-attempt-active-bg: #1976d2;
+      --tab-attempt-active-text: #ffffff;
+    }
+    body.dark {
+      --bg-body: #121212;
+      --bg-app: #1e1e1e;
+      --card-bg: #263238;
+      --card-border: #455a64;
+      --phase-bg: #212121;
+      --text-color: #f5f5f5;
+
+      --chip-bg: #29434e;
+      --chip-secondary-bg: #1b5e20;
+      --chip-highlight-bg: #8d6e63;
+
+      --results-bg: #311b92;
+      --results-border: #5e35b1;
+
+      --border-color: #444444;
+      --button-primary-bg: #1976d2;
+      --button-primary-text: #ffffff;
+      --button-secondary-bg: #424242;
+      --button-secondary-text: #f5f5f5;
+      --tab-lift-bg: #333333;
+      --tab-lift-active-bg: #43a047;
+      --tab-lift-active-text: #ffffff;
+      --tab-attempt-bg: #333333;
+      --tab-attempt-active-bg: #1976d2;
+      --tab-attempt-active-text: #ffffff;
+    }
+    body {
+      background: var(--bg-body);
+      color: var(--text-color);
+    }
+
+    /* ---------- CONTENEDOR PRINCIPAL ---------- */
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--bg-app);
+      padding: 2rem;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+    h1 {
+      margin: 0 0 0.75rem 0;
+      font-size: 2rem;       /* tamaño razonable en PC */
+      letter-spacing: 0.03em;
+    }
+
+    /* ---------- CABECERA + BOTÓN TEMA ---------- */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .theme-toggle {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--button-secondary-bg);
+      color: var(--button-secondary-text);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* ---------- FORMULARIO ATLETA ---------- */
+    .athlete-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 1rem;
+      align-items: flex-end;
+    }
+    .athlete-form label {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .athlete-form input[type="text"],
+    .athlete-form input[type="date"] {
+      display: block;
+      margin-top: 0.25rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      min-width: 220px;
+      background: var(--bg-app);
+      color: var(--text-color);
+    }
+    .athlete-form button {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--button-primary-bg);
+      color: var(--button-primary-text);
+    }
+    .athlete-card {
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- TABS ARRANQUE / ENVION ---------- */
+    .lift-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .lift-tab {
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--tab-lift-bg);
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-color);
+    }
+    .lift-tab.active {
+      background: var(--tab-lift-active-bg);
+      color: var(--tab-lift-active-text);
+      border-color: var(--tab-lift-active-bg);
+      font-weight: 600;
+    }
+
+    /* ---------- TABS INTENTOS ---------- */
+    .attempt-tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+    .attempt-tab {
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--tab-attempt-bg);
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-color);
+    }
+    .attempt-tab.active {
+      background: var(--tab-attempt-active-bg);
+      color: var(--tab-attempt-active-text);
+      border-color: var(--tab-attempt-active-bg);
+      font-weight: 600;
+    }
+    .lift-panel { display: none; }
+    .lift-panel.active { display: block; }
+    .attempt { display: none; }
+    .attempt.active { display: block; }
+    .attempt h2 {
+      margin: 0 0 0.7rem 0;
+      font-size: 1.05rem;
+    }
+
+    /* ---------- FASES Y GRUPOS ---------- */
+    .phase {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      padding: 0.9rem 1rem;
+      background: var(--phase-bg);
+    }
+    .phase-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    .group {
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .group-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+    }
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.25rem 0.75rem;
+    }
+    .item label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+    }
+    .item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* ---------- TOTALES Y RESULTADOS ---------- */
+    .totals {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      align-items: center;
+    }
+    .chip {
+      background: var(--chip-bg);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .chip.secondary { background: var(--chip-secondary-bg); }
+    .chip.highlight { background: var(--chip-highlight-bg); }
+
+    .results-panel {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: var(--results-bg);
+      border: 1px solid var(--results-border);
+      font-size: 0.9rem;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem 1.2rem;
+    }
+    .results-grid .label {
+      font-weight: 600;
+      display: inline-block;
+      min-width: 120px;
+    }
+
+    /* ---------- BOTONES FINALES ---------- */
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .actions button {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--button-primary-bg);
+      color: var(--button-primary-text);
+    }
+    .btn-secondary {
+      background: var(--button-secondary-bg);
+      color: var(--button-secondary-text);
+    }
+
+    /* ---------- ÁREA JSON ---------- */
+    .save-area textarea {
+      width: 100%;
+      margin-top: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      font-family: "Consolas", monospace;
+      background: var(--bg-app);
+      color: var(--text-color);
+    }
+
+    /* ---------- PRINT / PDF ---------- */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .app { max-width: none; border-radius: 0; padding: 1rem; box-shadow: none; }
+      .athlete-form,
+      .actions,
+      .save-area,
+      .theme-toggle {
+        display: none !important;
+      }
+    }
+
+    /* ---------- VERSIÓN MÓVIL (<=600px) ---------- */
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .app { padding: 1.2rem; border-radius: 14px; }
+      h1 { font-size: 1.5rem; }
+
+      .group-title {
+        font-size: 1.1rem !important;
+      }
+      .items .item label {
+        font-size: 1rem !important;
+        line-height: 1.4;
+      }
+      .items .item input[type="checkbox"] {
+        width: 22px !important;
+        height: 22px !important;
+      }
+      .items {
+        gap: 0.6rem 1rem !important;
+      }
+      .group {
+        padding-top: 0.8rem !important;
+        margin-top: 0.8rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="light">
+<div class="app">
+  <div class="header-bar">
+    <h1>Planilla técnica – Levantamiento Olímpico de Pesas</h1>
+    <button id="toggleThemeBtn" class="theme-toggle" type="button">🌞 Tema claro</button>
+  </div>
+
+  <!-- FORMULARIO ATLETA -->
+  <form class="athlete-form" onsubmit="return false;">
+    <label>
+      Nombre del atleta
+      <input id="athleteName" type="text" placeholder="Ej: Juan Pérez" />
+    </label>
+    <label>
+      Fecha
+      <input id="dateField" type="date" />
+    </label>
+    <label>
+      Competencia / sesión
+      <input id="sessionField" type="text" placeholder="Ej: Torneo provincial" />
+    </label>
+    <button id="loadAthleteBtn" type="button">Cargar atleta</button>
+  </form>
+
+  <div id="athleteCard" class="athlete-card" style="display:none;"></div>
+
+  <!-- TABS ARRANQUE / ENVION -->
+  <div class="lift-tabs" id="liftTabs"></div>
+  <div id="liftsContainer"></div>
+
+  <!-- TOTALES RESUMIDOS -->
+  <div class="totals">
+    <span class="chip">Arranque – intento 1: <span id="total_arranque_1">0</span> pts</span>
+    <span class="chip">Arranque – intento 2: <span id="total_arranque_2">0</span> pts</span>
+    <span class="chip">Arranque – intento 3: <span id="total_arranque_3">0</span> pts</span>
+    <span class="chip secondary">Mejor Arranque: <span id="bestArranque">-</span></span>
+  </div>
+  <div class="totals" style="margin-top:0.4rem;">
+    <span class="chip">Envión – intento 1: <span id="total_envion_1">0</span> pts</span>
+    <span class="chip">Envión – intento 2: <span id="total_envion_2">0</span> pts</span>
+    <span class="chip">Envión – intento 3: <span id="total_envion_3">0</span> pts</span>
+    <span class="chip secondary">Mejor Envión: <span id="bestEnvion">-</span></span>
+    <span class="chip highlight">Total olímpico: <span id="totalOlimpico">0</span> pts</span>
+  </div>
+
+  <!-- DETALLE POR FASE -->
+  <div class="totals" style="margin-top:0.75rem;">
+    <strong>Detalle por periodo (levantamiento / intento activo):</strong>
+    <div id="perPhaseTotals" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-left:0.7rem;"></div>
+  </div>
+
+  <!-- PANEL RESULTADOS -->
+  <div id="resultsPanel" class="results-panel" style="display:none;">
+    <h3>Resumen del atleta</h3>
+    <div class="results-grid">
+      <div><span class="label">Atleta:</span> <span id="resName">-</span></div>
+      <div><span class="label">Fecha:</span> <span id="resDate">-</span></div>
+      <div><span class="label">Competencia:</span> <span id="resSession">-</span></div>
+      <div><span class="label">Mejor Arranque:</span> <span id="resBestArranque">-</span></div>
+      <div><span class="label">Mejor Envión:</span> <span id="resBestEnvion">-</span></div>
+      <div><span class="label">Total olímpico:</span> <span id="resTotalOlimpico">0</span></div>
+    </div>
+  </div>
+
+  <!-- BOTONES FINALES -->
+  <div class="actions">
+    <button class="btn-primary" id="finalizarBtn" type="button">Finalizar / Calcular puntos</button>
+    <button class="btn-secondary" id="printBtn" type="button">Guardar en PDF (Imprimir)</button>
+    <button class="btn-secondary" id="exportJson" type="button">Exportar datos (JSON)</button>
+  </div>
+
+  <div class="save-area">
+    <textarea id="output" rows="5" readonly placeholder="Aquí aparecerán los datos en formato JSON cuando presiones Exportar."></textarea>
+  </div>
+</div>
+
+<script>
+  /* ---------- CONFIGURACIÓN BÁSICA ---------- */
+  const LIFTS = [
+    { id: "arranque", label: "Arranque" },
+    { id: "envion",   label: "Envión"   }
+  ];
+  const ATTEMPTS = 3;
+
+  // Aquí luego podés reemplazar/expandir con tu planilla real:
+  const phases = [
+    {
+      id: "primero",
+      label: "Primero",
+      groups: [
+        {
+          id: "movInicialTiron",
+          label: "Mov. inicial del tirón",
+          items: [
+            { id: "intento", label: "Intento correcto", value: 1 },
+            { id: "pies",    label: "Pies",            value: 1 },
+            { id: "espalda", label: "Espalda",         value: 1 },
+            { id: "brazos",  label: "Brazos",          value: 1 },
+            { id: "hombros", label: "Hombros",         value: 1 }
+          ]
+        },
+        {
+          id: "salto",
+          label: "Salto",
+          items: [
+            { id: "cadera",  label: "Cadera",          value: 1 },
+            { id: "cabeza",  label: "Cabeza",          value: 1 },
+            { id: "pies_salto", label: "Pies",        value: 1 },
+            { id: "tronco",  label: "Tronco",          value: 1 }
+          ]
+        },
+        {
+          id: "entrada",
+          label: "Entrada",
+          items: [
+            { id: "pies_entrada", label: "Pies",      value: 1 },
+            { id: "brazos_ent",   label: "Brazos",    value: 1 },
+            { id: "espalda_ent",  label: "Espalda",   value: 1 }
+          ]
+        },
+        {
+          id: "recuperacion",
+          label: "Recuperación",
+          items: [
+            { id: "estabilidad", label: "Estabilidad", value: 1 },
+            { id: "ritmo",       label: "Ritmo",       value: 1 }
+          ]
+        }
+      ]
+    },
+    {
+      id: "segundo",
+      label: "Segundo",
+      groups: [
+        {
+          id: "movInicialTiron2",
+          label: "Mov. inicial del tirón",
+          items: [
+            { id: "pies2",    label: "Pies",    value: 1 },
+            { id: "espalda2", label: "Espalda", value: 1 },
+            { id: "brazos2",  label: "Brazos",  value: 1 },
+            { id: "hombros2", label: "Hombros", value: 1 }
+          ]
+        },
+        {
+          id: "salto2",
+          label: "Salto",
+          items: [
+            { id: "cadera2",  label: "Cadera",  value: 1 },
+            { id: "cabeza2",  label: "Cabeza",  value: 1 }
+          ]
+        },
+        {
+          id: "recuperacion2",
+          label: "Recuperación",
+          items: [
+            { id: "tronco2",     label: "Tronco",     value: 1 },
+            { id: "espalda2_rec",label: "Espalda",    value: 1 },
+            { id: "ritmo2",      label: "Ritmo",      value: 1 }
+          ]
+        }
+      ]
+    },
+    {
+      id: "tercero",
+      label: "Tercero",
+      groups: [
+        {
+          id: "posicionInicial",
+          label: "Posición inicial",
+          items: [
+            { id: "tronco3",   label: "Tronco",   value: 1 },
+            { id: "cadera3",   label: "Cadera",   value: 1 },
+            { id: "cabeza3",   label: "Cabeza",   value: 1 }
+          ]
+        },
+        {
+          id: "empuje",
+          label: "Empuje",
+          items: [
+            { id: "pecho",     label: "Pecho",    value: 1 },
+            { id: "pies3",     label: "Pies",     value: 1 },
+            { id: "codos",     label: "Codos",    value: 1 },
+            { id: "piernas",   label: "Piernas",  value: 1 }
+          ]
+        },
+        {
+          id: "recuperacion3",
+          label: "Recuperación final",
+          items: [
+            { id: "hombros3",  label: "Hombros",  value: 1 },
+            { id: "espalda3",  label: "Espalda",  value: 1 },
+            { id: "estabilidad3", label: "Estabilidad", value: 1 },
+            { id: "ritmo3",    label: "Ritmo",    value: 1 }
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* ---------- CARGA DE ATLETA ---------- */
+  const athleteCard = document.getElementById("athleteCard");
+  let athleteData = { name: "", date: "", session: "" };
+
+  document.getElementById("loadAthleteBtn").addEventListener("click", () => {
+    const name = document.getElementById("athleteName").value.trim();
+    const date = document.getElementById("dateField").value;
+    const session = document.getElementById("sessionField").value.trim();
+
+    if (!name) {
+      alert("Por favor cargá el nombre del atleta.");
+      return;
+    }
+    athleteData = { name, date, session };
+    athleteCard.style.display = "block";
+    athleteCard.innerHTML =
+      `<strong>Atleta:</strong> ${name || "-"} &nbsp; | &nbsp;` +
+      `<strong>Fecha:</strong> ${date || "-"} &nbsp; | &nbsp;` +
+      `<strong>Competencia:</strong> ${session || "-"}`;
+
+    document.getElementById("athleteName").value = "";
+    document.getElementById("dateField").value = "";
+    document.getElementById("sessionField").value = "";
+  });
+
+  /* ---------- GENERAR INTERFAZ LEVANTAMIENTOS / INTENTOS ---------- */
+  const liftTabs = document.getElementById("liftTabs");
+  const liftsContainer = document.getElementById("liftsContainer");
+  let currentLift = "arranque";
+  let currentAttempt = 1;
+
+  LIFTS.forEach((lift, idx) => {
+    const tab = document.createElement("button");
+    tab.className = "lift-tab" + (idx === 0 ? " active" : "");
+    tab.textContent = lift.label;
+    tab.dataset.lift = lift.id;
+    liftTabs.appendChild(tab);
+
+    const panel = document.createElement("div");
+    panel.className = "lift-panel" + (idx === 0 ? " active" : "");
+    panel.dataset.lift = lift.id;
+
+    const attemptTabs = document.createElement("div");
+    attemptTabs.className = "attempt-tabs";
+    attemptTabs.id = `attemptTabs_${lift.id}`;
+    for (let a = 1; a <= ATTEMPTS; a++) {
+      const at = document.createElement("button");
+      at.className = "attempt-tab" + (a === 1 ? " active" : "");
+      at.textContent = `Intento ${a}`;
+      at.dataset.lift = lift.id;
+      at.dataset.attempt = a;
+      attemptTabs.appendChild(at);
+    }
+    panel.appendChild(attemptTabs);
+
+    const attemptsContainer = document.createElement("div");
+    attemptsContainer.id = `attemptsContainer_${lift.id}`;
+
+    for (let a = 1; a <= ATTEMPTS; a++) {
+      const attemptDiv = document.createElement("div");
+      attemptDiv.className = "attempt" + (a === 1 ? " active" : "");
+      attemptDiv.dataset.lift = lift.id;
+      attemptDiv.dataset.attempt = a;
+
+      const h2 = document.createElement("h2");
+      h2.textContent = `${lift.label} – intento ${a}`;
+      attemptDiv.appendChild(h2);
+
+      const phasesContainer = document.createElement("div");
+
+      phases.forEach(phase => {
+        const phaseDiv = document.createElement("div");
+        phaseDiv.className = "phase";
+
+        const header = document.createElement("div");
+        header.innerHTML = `<div class="phase-title">${phase.label}</div>`;
+        phaseDiv.appendChild(header);
+
+        phase.groups.forEach(group => {
+          const groupDiv = document.createElement("div");
+          groupDiv.className = "group";
+
+          const title = document.createElement("div");
+          title.className = "group-title";
+          title.textContent = group.label;
+          groupDiv.appendChild(title);
+
+          const itemsDiv = document.createElement("div");
+          itemsDiv.className = "items";
+
+          group.items.forEach(item => {
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "item";
+            const id = `${lift.id}_attempt${a}_${phase.id}_${group.id}_${item.id}`;
+
+            itemDiv.innerHTML = `
+              <label for="${id}">
+                <input type="checkbox"
+                  id="${id}"
+                  data-lift="${lift.id}"
+                  data-attempt="${a}"
+                  data-phase="${phase.id}"
+                  data-item="${item.id}"
+                  data-value="${item.value}">
+                <span>${item.label}</span>
+              </label>`;
+            itemsDiv.appendChild(itemDiv);
+          });
+
+          groupDiv.appendChild(itemsDiv);
+          phaseDiv.appendChild(groupDiv);
+        });
+
+        phasesContainer.appendChild(phaseDiv);
+      });
+
+      attemptDiv.appendChild(phasesContainer);
+      attemptsContainer.appendChild(attemptDiv);
+    }
+
+    panel.appendChild(attemptsContainer);
+    liftsContainer.appendChild(panel);
+  });
+
+  /* ---------- CAMBIO DE TABS ---------- */
+  liftTabs.addEventListener("click", e => {
+    const btn = e.target.closest(".lift-tab");
+    if (!btn) return;
+    const liftId = btn.dataset.lift;
+    currentLift = liftId;
+    currentAttempt = 1;
+
+    document.querySelectorAll(".lift-tab").forEach(b =>
+      b.classList.toggle("active", b === btn)
+    );
+    document.querySelectorAll(".lift-panel").forEach(p =>
+      p.classList.toggle("active", p.dataset.lift === liftId)
+    );
+    recalcTotals();
+  });
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".attempt-tab");
+    if (!btn) return;
+    const liftId = btn.dataset.lift;
+    const attempt = Number(btn.dataset.attempt);
+    currentLift = liftId;
+    currentAttempt = attempt;
+
+    document
+      .querySelectorAll(`.attempt-tab[data-lift="${liftId}"]`)
+      .forEach(b => b.classList.toggle("active", b === btn));
+    document
+      .querySelectorAll(`.attempt[data-lift="${liftId}"]`)
+      .forEach(div =>
+        div.classList.toggle("active", Number(div.dataset.attempt) === attempt)
+      );
+    recalcTotals();
+  });
+
+  /* ---------- CÁLCULO DE PUNTOS ---------- */
+  function recalcTotals() {
+    const totalsByLiftAttempt = {};
+    const totalsByLiftAttemptPhase = {};
+
+    document.querySelectorAll('input[type="checkbox"][data-item]').forEach(cb => {
+      const lift = cb.dataset.lift;
+      const attempt = Number(cb.dataset.attempt);
+      const phaseId = cb.dataset.phase;
+      const val = Number(cb.dataset.value || "0");
+
+      totalsByLiftAttempt[lift] ??= {};
+      totalsByLiftAttempt[lift][attempt] ??= 0;
+      totalsByLiftAttemptPhase[lift] ??= {};
+      totalsByLiftAttemptPhase[lift][attempt] ??= {};
+      totalsByLiftAttemptPhase[lift][attempt][phaseId] ??= 0;
+
+      if (cb.checked) {
+        totalsByLiftAttempt[lift][attempt] += val;
+        totalsByLiftAttemptPhase[lift][attempt][phaseId] += val;
+      }
+    });
+
+    // Totales por intento y levantamiento
+    LIFTS.forEach(lift => {
+      for (let a = 1; a <= ATTEMPTS; a++) {
+        const t = (totalsByLiftAttempt[lift.id] || {})[a] || 0;
+        const span = document.getElementById(`total_${lift.id}_${a}`);
+        if (span) span.textContent = t;
+      }
+    });
+
+    function bestOf(liftId) {
+      let bestScore = -Infinity;
+      let bestLabel = "-";
+      for (let a = 1; a <= ATTEMPTS; a++) {
+        const score = (totalsByLiftAttempt[liftId] || {})[a] || 0;
+        if (score > bestScore) {
+          bestScore = score;
+          bestLabel = `Intento ${a} (${score} pts)`;
+        }
+      }
+      if (bestScore < 0) return { bestScore: 0, bestLabel: "-" };
+      return { bestScore, bestLabel };
+    }
+
+    const bestA = bestOf("arranque");
+    const bestE = bestOf("envion");
+
+    document.getElementById("bestArranque").textContent = bestA.bestLabel;
+    document.getElementById("bestEnvion").textContent = bestE.bestLabel;
+
+    const totalOlimpico = bestA.bestScore + bestE.bestScore;
+    document.getElementById("totalOlimpico").textContent = totalOlimpico;
+
+    // Detalle por fase del levantamiento/ intento activo
+    const perPhase = ((totalsByLiftAttemptPhase[currentLift] || {})[currentAttempt]) || {};
+    const perPhaseContainer = document.getElementById("perPhaseTotals");
+    perPhaseContainer.innerHTML = "";
+    phases.forEach(p => {
+      const val = perPhase[p.id] || 0;
+      const span = document.createElement("span");
+      span.className = "chip secondary";
+      span.textContent = `${p.label}: ${val} pts`;
+      perPhaseContainer.appendChild(span);
+    });
+
+    return { totalsByLiftAttempt, bestA, bestE, totalOlimpico };
+  }
+
+  document.addEventListener("change", e => {
+    if (e.target.matches('input[type="checkbox"][data-item]')) {
+      recalcTotals();
+    }
+  });
+
+  /* ---------- FINALIZAR / PANEL RESULTADOS ---------- */
+  document.getElementById("finalizarBtn").addEventListener("click", () => {
+    const { bestA, bestE, totalOlimpico } = recalcTotals();
+
+    document.getElementById("resName").textContent = athleteData.name || "-";
+    document.getElementById("resDate").textContent = athleteData.date || "-";
+    document.getElementById("resSession").textContent = athleteData.session || "-";
+    document.getElementById("resBestArranque").textContent = bestA.bestLabel;
+    document.getElementById("resBestEnvion").textContent = bestE.bestLabel;
+    document.getElementById("resTotalOlimpico").textContent = totalOlimpico;
+
+    const panel = document.getElementById("resultsPanel");
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* ---------- IMPRIMIR / PDF ---------- */
+  document.getElementById("printBtn").addEventListener("click", () => {
+    recalcTotals();
+    window.print();
+  });
+
+  /* ---------- EXPORTAR JSON ---------- */
+  document.getElementById("exportJson").addEventListener("click", () => {
+    const { totalsByLiftAttempt, bestA, bestE, totalOlimpico } = recalcTotals();
+    const attemptsData = [];
+
+    LIFTS.forEach(lift => {
+      for (let a = 1; a <= ATTEMPTS; a++) {
+        const selections = [];
+        document
+          .querySelectorAll(
+            `input[type="checkbox"][data-item][data-lift="${lift.id}"][data-attempt="${a}"]`
+          )
+          .forEach(cb => {
+            if (cb.checked) {
+              selections.push({
+                phase: cb.dataset.phase,
+                item: cb.dataset.item,
+                value: Number(cb.dataset.value || "0")
+              });
+            }
+          });
+        attemptsData.push({
+          lift: lift.id,
+          attempt: a,
+          total: ((totalsByLiftAttempt[lift.id] || {})[a]) || 0,
+          selections
+        });
+      }
+    });
+
+    const result = {
+      athlete: athleteData,
+      bestArranque: bestA,
+      bestEnvion: bestE,
+      totalOlimpico,
+      attempts: attemptsData
+    };
+
+    document.getElementById("output").value = JSON.stringify(result, null, 2);
+  });
+
+  /* ---------- TEMA CLARO / OSCURO ---------- */
+  document.getElementById("toggleThemeBtn").addEventListener("click", () => {
+    const body = document.body;
+    if (body.classList.contains("light")) {
+      body.classList.remove("light");
+      body.classList.add("dark");
+      toggleThemeBtn.textContent = "🌙 Tema oscuro";
+    } else {
+      body.classList.remove("dark");
+      body.classList.add("light");
+      toggleThemeBtn.textContent = "🌞 Tema claro";
+    }
+  });
+
+  // Inicializar totales
+  recalcTotals();
+</script>
+</body>
+</html>
